@@ -1,278 +1,85 @@
 <!doctype html>
-<html lang="en">
-
-<head>
-    <title>Jesse Torres Portfolio</title>
-
-    <!-- Meta Tags -->
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-     <link rel="icon" href="Icons/favicon.png" type="image/png">
-
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
-
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
-        integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-    <!-- My Style Sheet -->
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Bootstrap JavaScript -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js" defer
-        integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq" crossorigin="anonymous">
-    </script>
-</head>
-
-<body>
-
-    <!-- Desktop Icons -->
-    <div class="desktop-icons">
-        <div class="icon" onclick="openSection('profileBox')">
-            <img src="Icons/profile.png" alt="Media Icon">
-            <p>Jesse.png</p>
-        </div>
-        <div class="icon" onclick="openSection('descriptionBox')">
-            <img src="Icons/description.png" alt="Description Icon">
-            <p>About Me</p>
-        </div>
-        <div class="icon" onclick="openSection('projectsBox')">
-            <img src="Icons/folder.png" alt="Projects Icon">
-            <p>Projects</p>
-        </div>
-        <div class="icon" onclick="openSection('contactBox')">
-            <img src="Icons/email.png" alt="Contact Icon">
-            <p>Contact</p>
-        </div>
-        <div class="icon" onclick="openSection('resumeBox')">
-            <img src="Icons/resume1.png" alt="Resume Icon">
-            <p>Resume</p>
-        </div>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jesse Torres | Game Development Portfolio</title><link rel="icon" href="Icons/favicon.png"><link rel="stylesheet" href="style.css"><script defer src="desktop.js"></script></head><body>
+<main id="desktop"><nav class="shortcuts" aria-label="Desktop shortcuts"><button class="shortcut" data-open="portrait" aria-controls="portrait" aria-expanded="false"><img src="Icons/profile.png" alt=""><span>Jesse.png</span></button>
+<button class="shortcut" data-open="about" aria-controls="about" aria-expanded="false"><img src="Icons/About Me.png" alt=""><span>About Me</span></button>
+<button class="shortcut" data-open="projects" aria-controls="projects" aria-expanded="false"><img src="Icons/Projects.png" alt=""><span>Projects</span></button>
+<button class="shortcut" data-open="contact" aria-controls="contact" aria-expanded="false"><img src="Icons/Contact.png" alt=""><span>Contact</span></button>
+<button class="shortcut" data-open="resume" aria-controls="resume" aria-expanded="false"><img src="Icons/Resume.png" alt=""><span>Résumé</span></button>
+</nav><div class="welcome"><img src="Icons/Welcome_To_Portfolio.gif" alt="Welcome to my portfolio"><h1>Jesse Torres</h1><p>Game developer · Unity &amp; Unreal</p></div><section class="window" role="dialog" aria-labelledby="about-title" tabindex="-1" id="about" hidden><header class="titlebar"><img src="Icons/About Me.png" alt=""><strong id="about-title">About Me</strong><button class="close" aria-label="Close About Me">×</button></header><div class="sheet"><div class="bio"><button type="button" id="about-portrait" aria-label="Open full photo of Jesse Torres" aria-controls="portrait"><img src="Icons/profile.png" alt=""><span>Jesse.png</span></button><div><h2>Jesse Torres</h2><p>I’m a game developer studying Games, Interactive Media, and Mobile at Boise State. I work in Unity and Unreal, and I like making the art as much as figuring out how a game feels to play.</p><p>I’m looking for internships and entry-level game development roles.</p><a class="action" href="Home/Jesse_Torres_Resume.pdf" target="_blank" rel="noopener">Open résumé PDF</a></div></div></div></section>
+<section class="window" role="dialog" aria-labelledby="projects-title" tabindex="-1" id="projects" hidden><header class="titlebar"><img src="Icons/Projects.png" alt=""><strong id="projects-title">Projects</strong><button class="close" aria-label="Close Projects">×</button></header><div class="sheet"><div class="path">Desktop &nbsp;›&nbsp; Projects</div>
+<div class="project-grid"><button class="project-icon" data-detail="detail-driver" aria-controls="detail-driver"><img src="Projects/TaxiIcon.png" alt=""><span>Distracted Driver</span></button><button class="project-icon" data-detail="detail-sea" aria-controls="detail-sea"><img src="Icons/Projects.png" alt=""><span>Sea Chanty</span></button><button class="project-icon" data-detail="detail-towers" aria-controls="detail-towers"><img src="Projects/towers.webp" alt=""><span>A Tale of Two Towers</span></button><button class="project-icon" data-detail="detail-zombies" aria-controls="detail-zombies"><img src="Projects/Mobile_Data_Narrative.png" alt=""><span>COD Zombies Hub</span></button><button class="project-icon" data-detail="detail-films" aria-controls="detail-films"><img src="Projects/Letterboxd 6.png" alt=""><span>Letterboxd redesign</span></button></div>
+<article id="detail-driver" class="project-detail" hidden><button class="project-back action">&larr; Projects</button><h2 tabindex="-1">Distracted Driver</h2><img class="project-art" src="Projects/TaxiIcon.png" alt="Distracted Driver artwork"><p>A five-minute taxi shift where playing a game on your phone makes the cab faster. Each fare asks you to split your attention between the road, the GPS, and the phone.</p><dl><dt>My role</dt><dd>Gameplay programmer</dd><dt>What I did</dt><dd>I programmed ride offers, pickup and drop-off objectives, GPS guidance, and the phone minigames. I connected fares and upgrades to the shift economy.</dd><dt>Tools and medium</dt><dd>Unity, C#</dd></dl><button class="action" id="play-taxi">Play Distracted Driver</button>
+<section class="case-section"><h3>One shift, three offers</h3><p>I start the player with three ride offers and a five-minute clock. Picking a job sets a pickup destination. Once the passenger is in the cab, the GPS points to the drop-off. Completing the trip pays a fare, so choosing a ride also means deciding how much of the shift to spend on it.</p></section>
+<section class="case-section"><h3>Why the phone is tempting</h3><p>The phone is both a work tool and a distraction. You need it to pick rides, but its arcade also rewards you for looking away from the road. Playing raises the dopamine meter and gives the cab a speed boost. The boost is most tempting when time is short, which is also when missing a turn costs the most.</p></section>
+<section class="case-section"><h3>Connecting one ride to the next</h3><p>I connected fares, upgrades, and the end-of-day tally so a successful drop-off matters beyond that trip. In the browser build, try a fare while following the GPS, then open the arcade on a later run. The route may be straightforward; the challenge is dividing your attention.</p></section>
+</article>
+<article id="detail-sea" class="project-detail" hidden><button class="project-back action">&larr; Projects</button><h2 tabindex="-1">Sea Chanty</h2><video controls preload="none" src="Projects/2 Player Local Game.mp4" aria-label="Sea Chanty gameplay"></video><p>Two players battle ship to ship on one screen. One uses the keyboard and the other uses a controller.</p><dl><dt>My role</dt><dd>Gameplay programmer</dd><dt>What I did</dt><dd>I programmed both control schemes and the naval combat in two weeks, including cannon fire and explosive barrels.</dd><dt>Tools and medium</dt><dd>Unity, C#</dd></dl>
+<section class="case-section"><h3>Two players, two ways to steer</h3><p>Sea Chanty started with an accessibility constraint: one player needed a way to play using one arm. I built keyboard and controller support so two people could use different input devices in the same match. Both still have the same objective: line up a shot before the other ship does.</p></section>
+<section class="case-section"><h3>Building the encounter</h3><p>I programmed movement and shooting together because steering sets up every attack. Explosive barrels give players a second target. A shot that would miss the opposing ship can still threaten it if there is a barrel nearby. That gives a small arena more possibilities without adding another weapon or input.</p></section>
+<section class="case-section"><h3>What to watch in the clip</h3><p>Watch the space between the ships just before a shot. A player has to bring the ship into position while the other is moving too. That interaction between steering, firing, and the barrels was the core of what I built during the two-week development period.</p></section>
+</article>
+<article id="detail-towers" class="project-detail" hidden><button class="project-back action">&larr; Projects</button><h2 tabindex="-1">A Tale of Two Towers</h2><img class="project-art" src="Projects/towers.webp" alt="A Tale of Two Towers artwork"><p>Scanning pages in a physical booklet reveals different parts of a knight and princess adventure.</p><dl><dt>My role</dt><dd>Game artist and animator</dd><dt>What I did</dt><dd>I designed obstacles, drew backgrounds, and created animations for the scenes players uncover.</dd><dt>Tools and medium</dt><dd>Augmented reality, 2D animation</dd></dl><a href="Projects/A_Tale_of_Two_Towers.gif">View animation</a>
+<section class="case-section"><h3>A booklet controls the sequence</h3><p>The project pairs physical pages with an augmented reality story. Scanning a page reveals one part of the experience: the opening animation, a knight gameplay sequence, a princess gameplay sequence, or the ending. Turning the page gives the reader control over when to move to the next part.</p></section>
+<section class="case-section"><h3>Building the visual layers</h3><p>My work covered the obstacles players encounter, the backgrounds behind them, and custom animation. Those assets have different jobs. A background establishes the setting when the page first comes to life; an obstacle needs to stand out quickly enough for a player to act on it.</p></section>
+<section class="case-section"><h3>From illustration to motion</h3><p>The still above shows just one frame of the art. Open the animation to see it as a sequence. Animation was part of my contribution alongside the environmental art, while the booklet and scans provided the structure those assets fit into.</p></section>
+</article>
+<article id="detail-zombies" class="project-detail" hidden><button class="project-back action">&larr; Projects</button><h2 tabindex="-1">COD Zombies Hub</h2><img class="project-art" src="Projects/Mobile_Data_Narrative.png" alt="COD Zombies Hub artwork"><p>An interactive guide to 16 years of Call of Duty Zombies maps, settings, and crews.</p><dl><dt>My role</dt><dd>Web developer</dd><dt>What I did</dt><dd>I gathered and organized the map data, built the responsive site, and turned the data into interactive charts.</dd><dt>Tools and medium</dt><dd>React, D3.js, JavaScript, Bootstrap</dd></dl><a href="Projects/Mobile_Data_Narrative/Hub.html">Explore the site</a>
+<section class="case-section"><h3>Starting with a player’s question</h3><p>I grew up playing Zombies and wanted to trace how the maps and crews changed across releases. I gathered and entered the data by hand. Collecting those details in one place let me build views around questions players might actually ask about the series.</p></section>
+<section class="case-section"><h3>Different views of the same series</h3><p>The hub gives visitors several ways into the material. The map visualization focuses on locations, while High Rounds and Wonder Weapons each have their own page. Someone interested in a particular part of Zombies can go straight there without reading the entire narrative in order.</p></section>
+<section class="case-section"><h3>Building it for the web</h3><p>I used D3.js for the data visualizations, React for shared interface elements, and Bootstrap for the responsive layout. This was my first mobile data narrative. The project brought together two kinds of work I enjoy: researching a game I know and building an interface that lets someone else explore it.</p></section><p><a href="Projects/Mobile_Data_Narrative/Map Graph.html">Open map visualization</a></p>
+</article>
+<article id="detail-films" class="project-detail" hidden><button class="project-back action">&larr; Projects</button><h2 tabindex="-1">Letterboxd redesign</h2><img class="project-art" src="Projects/Letterboxd 6.png" alt="Letterboxd redesign artwork"><p>A redesign of the app people use to discover films, track what they watch, and write reviews.</p><dl><dt>My role</dt><dd>UI and UX designer</dd><dt>What I did</dt><dd>I reworked navigation and visual hierarchy around three tasks: finding a movie, reviewing it, and keeping a watchlist.</dd><dt>Tools and medium</dt><dd>Mobile interface design</dd></dl><a href="Projects/Letterboxd 6.png">Open full-size design</a>
+<section class="case-section"><h3>One search, four similar titles</h3><p>The screen above shows a search for The Matrix. Four films share the same opening words, so the title alone is a weak way to tell them apart at a glance. I used this search as a concrete example of how a film browser can help someone recognize the movie they meant.</p></section>
+<section class="case-section"><h3>How to read a result</h3><p>Each row pairs poster art with a bold title, release year, and director credit. The original film and The Matrix Resurrections have very different release years, while the two 2003 sequels need their title and poster to distinguish them. Keeping that information together saves the user from opening each film just to identify it.</p></section>
+<section class="case-section"><h3>Designing for the space left by the keyboard</h3><p>The mobile keyboard takes up a substantial part of this screen. The search field stays at the top, the results occupy the middle, and each film gets one compact row. This screen is the clearest example of my contribution to the broader redesign: deciding what information to emphasize when there is very little room.</p></section>
+</article></div></section>
+<section class="window" role="dialog" aria-labelledby="contact-title" tabindex="-1" id="contact" hidden><header class="titlebar"><img src="Icons/Contact.png" alt=""><strong id="contact-title">Contact</strong><button class="close" aria-label="Close Contact">×</button></header><div class="sheet"><h2>Contact me</h2><p>For game development roles or questions about my work, email me.</p><p><a href="mailto:jessejtorres1987@gmail.com">jessejtorres1987@gmail.com</a></p><div class="links"><a href="https://github.com/Itsyourboycloudy">GitHub</a><a href="https://www.linkedin.com/in/jessejamestorres">LinkedIn</a><a href="https://www.youtube.com/channel/UCEJAxiArgGdrmu0fAF8Vytw">YouTube</a></div></div></section>
+<section class="window" role="dialog" aria-labelledby="resume-title" tabindex="-1" id="resume" hidden><header class="titlebar"><img src="Icons/Resume.png" alt=""><strong id="resume-title">Résumé</strong><button class="close" aria-label="Close Résumé">×</button></header><div class="sheet"><h2>Jesse Torres</h2><a class="action" href="Home/Jesse_Torres_Resume.pdf" target="_blank" rel="noopener">Open résumé PDF</a><img class="resume-preview" src="Home/My Resume.jpg" alt="Preview of Jesse’s résumé"></div></section>
+<section class="window" role="dialog" aria-labelledby="portrait-title" tabindex="-1" id="portrait" hidden><header class="titlebar"><img src="Icons/profile.png" alt=""><strong id="portrait-title">Jesse.png</strong><button class="close" aria-label="Close portrait">&times;</button></header><div class="sheet portrait"><img src="Home/Me.JPG" alt="Photo of Jesse Torres"></div></section>
+</main>
+<footer><strong>Jesse’s desktop</strong><nav id="tasks" aria-label="Pinned apps"></nav><a href="mailto:jessejtorres1987@gmail.com">Email</a><a href="https://github.com/Itsyourboycloudy">GitHub</a></footer>
+<dialog id="taxi-window" aria-labelledby="taxi-title">
+    <div class="taxi-bar">
+        <strong id="taxi-title">Distracted Driver</strong>
+        <button type="button" id="taxi-fullscreen">Fullscreen</button>
+        <button type="button" id="taxi-close" aria-label="Close Distracted Driver">×</button>
     </div>
-
-    <!-- Welcome GIF Section -->
-    <div class="welcome-container">
-        <div id="welcomeGifContainer">
-            <img src="Icons/Welcome_To_Portfolio.gif" alt="Welcome to Portfolio" id="welcomeGif">
-        </div>
-    </div>
-
-    <!-- Picture and Description Section -->
-    <div class="container">
-        <div class="row">
-            <!-- Left Side: Picture -->
-            <div class="col-md-6">
-                <div id="profileBox" class="icon-box" style="display: none;">
-                    <div class="header">
-                        Jesse.png
-                        <span class="close-button" onclick="closeSection('profileBox')">X</span>
-                    </div>
-                    <img src="Home/Me.JPG" alt="Your Photo" class="img-fluid" id="profilePic">
-                </div>
-            </div>
-
-            <!-- Right Side: Description -->
-            <div class="col-md-6">
-                <div id="descriptionBox" class="icon-box" style="display: none;">
-                    <div class="header">
-                        About Me.txt
-                        <span class="close-button" onclick="closeSection('descriptionBox')">X</span>
-                    </div>
-                    <div class="description-text">
-                        <h1>Hello! My name is <strong>Jesse Torres</strong></h1>
-                        <p>
-                            I'm a student in the Games, Interactive Media, and Mobile (GIMM) program at Boise State
-                            University, with a strong passion for game development, interactive storytelling, and
-                            creative coding. My goal is to design and build experiences that are not only engaging but
-                            also meaningful and accessible.
-                        </p>
-                        <p>
-                            I’m always eager to collaborate on innovative ideas and push the boundaries of interactive
-                            media. Thanks for visiting my site, I hope you enjoy exploring my work!
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Projects Section -->
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12">
-                <div id="projectsBox" class="icon-box" style="display: none;">
-                    <div class="header">
-                        Projects.fld
-                        <span class="close-button" onclick="closeSection('projectsBox')">X</span>
-                    </div>
-                    <div class="icon-text">
-                        <p><strong>Here are some of my recent projects:</strong></p>
-                        <div class="row">
-                            <!-- Project 1 -->
-                            <div class="col-md-4">
-                                <img src="Projects/Letterboxd 6.png" class="project-image img-fluid mb-2"
-                                    alt="Letterboxd Project">
-                                <p><strong>Title:</strong> Redesign of Letterboxd (UI/UX)</p>
-                                <p>
-                                    Redesigned the Letterboxd movie review app with a focus on improving user interface
-                                    clarity and overall user experience. The updated design features a cleaner layout,
-                                    simplified navigation, and intuitive visual hierarchy to help users more easily
-                                    browse, review, and track films.
-                                </p>
-                            </div>
-
-                            <!-- Project 2 -->
-                            <div class="col-md-4">
-                                <img src="Projects/A_Tale_of_Two_Towers.gif" class="project-image img-fluid mb-2"
-                                    alt="A Tale of Two Towers Project">
-                                <p><strong>Game Title:</strong> A Tale of Two Towers (Design/Art)</p>
-                                <p>
-                                    Designed visual assets for an augmented reality (AR) game that unfolds by scanning
-                                    pages of a physical booklet. Each page triggers a different part of the
-                                    experience—intro animation, knight gameplay, princess gameplay, and outro sequence.
-                                    Contributed obstacle designs, background art, and custom animations to build an
-                                    engaging and story-driven AR world.
-                                </p>
-                            </div>
-
-                            <!-- Project 3 -->
-                            <div class="col-md-4">
-                                <a href="/Projects/Mobile_Data_Narrative/Hub.html" target="_blank">
-                                    <img id="project3Image" src="Projects/Mobile_Data_Narrative.png"
-                                        class="project-image img-fluid mb-2" alt="Project 3 Website">
-                                </a>
-                                <p><strong>Title:</strong> The COD Zombies Hub (HTML/CSS/D3/React/Bootstrap/JavaScript)</p>
-                                <p>
-                                    Developed my first responsive mobile data narrative storytelling website using
-                                    React, Bootstrap, D3.js, HTML, JavaScript, and CSS. Manually curated and input data
-                                    to create interactive visualizations that communicate a clear narrative. Focused on
-                                    user-friendly design and meaningful data presentation across multiple graph types
-                                    and views.
-                                </p>
-                            </div>
-
-                            <!-- Project 4 -->
-                            <div class="row justify-content-center">
-                                <div class="col-md-6">
-                                    <video controls class="project-video img-fluid mb-2">
-                                        <source src="Projects/2 Player Local Game.mp4" type="video/mp4">
-                                        Your browser does not support the video tag.
-                                    </video>
-                                    <p><strong>Game Title:</strong> Sea Chanty (Unity/C#)</p>
-                                    <p>
-                                        Developed in just two weeks, Sea Chanty is a 2-player local co-op game created
-                                        in Unity using C#. One player uses a controller, the other uses keyboard
-                                        controls, competing in fast-paced naval combat. Players shoot at each other and
-                                        explosive barrels in deep ocean. I programmed all gameplay systems and
-                                        mechanics, focusing on smooth controls, responsive combat, and chaotic fun.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Contact and Resume Section -->
-    <div class="container">
-        <div class="row">
-            <!-- Contact Section -->
-            <div class="col-md-6">
-                <div id="contactBox" class="icon-box" style="display: none;">
-                    <div class="header">
-                        Contact.eml
-                        <span class="close-button" onclick="closeSection('contactBox')">X</span>
-                    </div>
-                    <div id="contactIcon" class="icon-text">
-                        <a href="mailto:jessejtorres1987@gmail.com">
-                            <i class="fa fa-envelope fa-4x"></i>
-                            <p>Email</p>
-                        </a>
-                        <a href="https://www.linkedin.com/in/jessejamestorres" target="_blank">
-                            <i class="fa-brands fa-linkedin fa-4x"></i>
-                            <p>LinkedIn</p>
-                        </a>
-                        <a href="https://github.com/Itsyourboycloudy" target="_blank">
-                            <i class="fa-brands fa-github fa-4x"></i>
-                            <p>GitHub</p>
-                        </a>
-                        <a href="https://www.youtube.com/channel/UCEJAxiArgGdrmu0fAF8Vytw" target="_blank">
-                            <i class="fa-brands fa-youtube fa-4x"></i>
-                            <p>Youtube</p>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Resume Section -->
-            <div class="col-md-6">
-                <div id="resumeBox" class="icon-box" style="display: none;">
-                    <div class="header">
-                        Resume.pdf
-                        <span class="close-button" onclick="closeSection('resumeBox')">X</span>
-                    </div>
-                    <div class="icon-text">
-                        <a href="Home/Jesse_Torres_Resume.pdf" target="_blank">
-                            <img id="My_Resume" src="Home/My Resume.jpg" class="img-fluid" alt="Resume Preview">
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Windows Dock Section -->
-    <div class="windows-dock">
-        <div class="dock-icon" onclick="openSection('profileBox')">
-            <img src="Icons/profile.png" alt="Media Icon">
-        </div>
-        <div class="dock-icon" onclick="openSection('descriptionBox')">
-            <img src="Icons/description.png" alt="About Me Icon">
-        </div>
-        <div class="dock-icon" onclick="openSection('projectsBox')">
-            <img src="Icons/folder.png" alt="Projects Icon">
-        </div>
-        <div class="dock-icon" onclick="openSection('contactBox')">
-            <img src="Icons/email.png" alt="Contact Icon">
-        </div>
-        <div class="dock-icon" onclick="openSection('resumeBox')">
-            <img src="Icons/resume1.png" alt="Resume Icon">
-        </div>
-    </div>
-
-    <!-- JavaScript -->
-    <script>
-        // Section pop-ups
-        function openSection(id) {
-            const section = document.getElementById(id);
-            section.style.display = 'block';
-            section.scrollIntoView({ behavior: 'smooth' });
-            document.getElementById('welcomeGifContainer').style.display = 'none';
+    <div id="taxi-screen"></div>
+</dialog>
+<script>
+    const taxiWindow = document.querySelector('#taxi-window');
+    const screenArea = document.querySelector('#taxi-screen');
+    const playTaxi = document.querySelector('#play-taxi');
+    const fullscreen = document.querySelector('#taxi-fullscreen');
+    playTaxi.addEventListener('click', () => {
+        if (taxiWindow.open) return;
+        const frame = document.createElement('iframe');
+        frame.title = 'Distracted Driver game';
+        frame.src = 'Projects/DistractedDriver/index.html';
+        taxiWindow.showModal();
+        screenArea.replaceChildren(frame);
+    });
+    function closeTaxi() {
+        screenArea.replaceChildren();
+        taxiWindow.close();
+        playTaxi.focus();
+    }
+    document.querySelector('#taxi-close').addEventListener('click', closeTaxi);
+    taxiWindow.addEventListener('cancel', event => {
+        event.preventDefault();
+        closeTaxi();
+    });
+    // Fullscreen the game surface. Browsers do not allow fullscreen on a dialog itself.
+    fullscreen.hidden = !document.fullscreenEnabled;
+    fullscreen.addEventListener('click', async () => {
+        try {
+            if (document.fullscreenElement) await document.exitFullscreen();
+            else await screenArea.requestFullscreen();
+        } catch {
+            fullscreen.title = 'Fullscreen is unavailable in this browser.';
         }
-
-        function closeSection(id) {
-            document.getElementById(id).style.display = 'none';
-            const allSections = document.querySelectorAll('.icon-box');
-            let allClosed = true;
-            allSections.forEach(sec => {
-                if (sec.style.display !== 'none') {
-                    allClosed = false;
-                }
-            });
-            if (allClosed) {
-                document.getElementById('welcomeGifContainer').style.display = 'block';
-            }
-        }
-
-        function closeWelcomeGif() {
-            document.getElementById('welcomeGifContainer').style.display = 'none';
-        }
-    </script>
-
+    });
+</script>
 </body>
 
 </html>
