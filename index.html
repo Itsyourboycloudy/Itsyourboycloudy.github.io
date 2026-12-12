@@ -7,21 +7,74 @@
 <button class="shortcut" data-open="resume" aria-controls="resume" aria-expanded="false"><img src="Icons/Resume.png" alt=""><span>Résumé</span></button>
 </nav><div class="welcome"><img src="Icons/Welcome_To_Portfolio.gif" alt="Welcome to my portfolio"><h1>Jesse Torres</h1><p>Game developer · Unity &amp; Unreal</p></div><section class="window" role="dialog" aria-labelledby="about-title" tabindex="-1" id="about" hidden><header class="titlebar"><img src="Icons/About Me.png" alt=""><strong id="about-title">About Me</strong><button class="close" aria-label="Close About Me">×</button></header><div class="sheet"><div class="bio"><button type="button" id="about-portrait" aria-label="Open full photo of Jesse Torres" aria-controls="portrait"><img src="Icons/profile.png" alt=""><span>Jesse.png</span></button><div><h2>Jesse Torres</h2><p>I’m a game developer studying Games, Interactive Media, and Mobile at Boise State. I work in Unity and Unreal, and I like making the art as much as figuring out how a game feels to play.</p><p>I’m looking for internships and entry-level game development roles.</p><a class="action" href="Home/Jesse_Torres_Resume.pdf" target="_blank" rel="noopener">Open résumé PDF</a></div></div></div></section>
 <section class="window" role="dialog" aria-labelledby="projects-title" tabindex="-1" id="projects" hidden><header class="titlebar"><img src="Icons/Projects.png" alt=""><strong id="projects-title">Projects</strong><button class="close" aria-label="Close Projects">×</button></header><div class="sheet"><div class="path">Desktop &nbsp;›&nbsp; Projects</div>
-<div class="project-grid"><button class="project-icon" data-detail="detail-driver" aria-controls="detail-driver"><img src="Projects/TaxiIcon.png" alt=""><span>Distracted Driver</span></button><button class="project-icon" data-detail="detail-sea" aria-controls="detail-sea"><img src="Icons/Projects.png" alt=""><span>Sea Chanty</span></button><button class="project-icon" data-detail="detail-towers" aria-controls="detail-towers"><img src="Projects/towers.webp" alt=""><span>A Tale of Two Towers</span></button><button class="project-icon" data-detail="detail-zombies" aria-controls="detail-zombies"><img src="Projects/Mobile_Data_Narrative.png" alt=""><span>COD Zombies Hub</span></button><button class="project-icon" data-detail="detail-films" aria-controls="detail-films"><img src="Projects/Letterboxd 6.png" alt=""><span>Letterboxd redesign</span></button></div>
-<article id="detail-driver" class="project-detail" hidden><button class="project-back action">&larr; Projects</button><h2 tabindex="-1">Distracted Driver</h2><img class="project-art" src="Projects/TaxiIcon.png" alt="Distracted Driver artwork"><p>A five-minute taxi shift where playing a game on your phone makes the cab faster. Each fare asks you to split your attention between the road, the GPS, and the phone.</p><dl><dt>My role</dt><dd>Gameplay programmer</dd><dt>What I did</dt><dd>I programmed ride offers, pickup and drop-off objectives, GPS guidance, and the phone minigames. I connected fares and upgrades to the shift economy.</dd><dt>Tools and medium</dt><dd>Unity, C#</dd></dl><button class="action" id="play-taxi">Play Distracted Driver</button>
-<section class="case-section"><h3>One shift, three offers</h3><p>I start the player with three ride offers and a five-minute clock. Picking a job sets a pickup destination. Once the passenger is in the cab, the GPS points to the drop-off. Completing the trip pays a fare, so choosing a ride also means deciding how much of the shift to spend on it.</p></section>
-<section class="case-section"><h3>Why the phone is tempting</h3><p>The phone is both a work tool and a distraction. You need it to pick rides, but its arcade also rewards you for looking away from the road. Playing raises the dopamine meter and gives the cab a speed boost. The boost is most tempting when time is short, which is also when missing a turn costs the most.</p></section>
-<section class="case-section"><h3>Connecting one ride to the next</h3><p>I connected fares, upgrades, and the end-of-day tally so a successful drop-off matters beyond that trip. In the browser build, try a fare while following the GPS, then open the arcade on a later run. The route may be straightforward; the challenge is dividing your attention.</p></section>
+<div class="project-grid"><button class="project-icon" data-detail="detail-driver" aria-controls="detail-driver"><span class="sprite-icon tuna" aria-hidden="true"></span><span>Distracted Driver</span></button><button class="project-icon" data-detail="detail-dungeon" aria-controls="detail-dungeon"><span class="sprite-icon buddy" aria-hidden="true"></span><span>Double Dungeon</span></button><button class="project-icon" data-detail="detail-ice" aria-controls="detail-ice"><img src="Icons/Projects.png" alt=""><span>Ice Shanty</span></button><button class="project-icon" data-detail="detail-towers" aria-controls="detail-towers"><img src="Projects/towers.webp" alt=""><span>A Tale of Two Towers</span></button><button class="project-icon" data-detail="detail-zombies" aria-controls="detail-zombies"><img src="Projects/Mobile_Data_Narrative.png" alt=""><span>COD Zombies Hub</span></button><button class="project-icon" data-detail="detail-films" aria-controls="detail-films"><img src="Projects/Letterboxd 6.png" alt=""><span>Letterboxd redesign</span></button></div>
+
+<article id="detail-driver" class="project-detail" hidden>
+<button class="project-back action">&larr; Projects</button>
+<h2 tabindex="-1">Distracted Driver</h2>
+<p>In this five-minute taxi game, playing on your phone speeds up the cab while you navigate the city and pick up passengers.</p>
+<button class="action" id="play-taxi" data-taxi>Play Distracted Driver</button>
+<dl class="credits"><dt>My role</dt><dd>Game developer and 3D artist</dd><dt>Tools</dt><dd>Unity, C#, Maya</dd></dl>
+<h3>My contributions</h3>
+<p>I created every 3D model in Maya, textured the assets, and designed the city. I also programmed the ride system, GPS, phone games, and upgrades.</p>
+<section class="case-section"><h3>3D modeling and environment design</h3>
+<p>I modeled the buildings along the taxi routes, including their doors and windows. Inside the cab, I built the steering wheel and fare meter that sit in the driver’s view.</p>
+<div class="art-grid">
+<figure><img src="Projects/wheel.svg" alt="Steering wheel mesh"><figcaption>Steering wheel</figcaption></figure>
+<figure><img src="Projects/meter.svg" alt="Taxi meter mesh"><figcaption>Fare meter</figcaption></figure>
+<figure><img src="Projects/taxi.svg" alt="Taxi body, roof, wheels and roof sign"><figcaption>Taxi cab</figcaption></figure>
+</div><small>Model studies from my Maya meshes, shown with simplified shading.</small></section>
+<section class="case-section"><h3>Ride offers and GPS guidance</h3>
+<p>I programmed the three ride offers that open each shift. When the player accepts a fare, I point the GPS arrow toward the pickup. Once the passenger gets in, I switch the target to the drop-off.</p></section>
+<section class="case-section"><h3>Phone arcade and fares</h3>
+<p>I tied the phone minigames to the cab’s speed. Playing fills the dopamine meter and gives the taxi a boost. I also connected completed fares to the upgrade system and the end-of-shift tally.</p></section>
 </article>
-<article id="detail-sea" class="project-detail" hidden><button class="project-back action">&larr; Projects</button><h2 tabindex="-1">Sea Chanty</h2><video controls preload="none" src="Projects/2 Player Local Game.mp4" aria-label="Sea Chanty gameplay"></video><p>Two players battle ship to ship on one screen. One uses the keyboard and the other uses a controller.</p><dl><dt>My role</dt><dd>Gameplay programmer</dd><dt>What I did</dt><dd>I programmed both control schemes and the naval combat in two weeks, including cannon fire and explosive barrels.</dd><dt>Tools and medium</dt><dd>Unity, C#</dd></dl>
-<section class="case-section"><h3>Two players, two ways to steer</h3><p>Sea Chanty started with an accessibility constraint: one player needed a way to play using one arm. I built keyboard and controller support so two people could use different input devices in the same match. Both still have the same objective: line up a shot before the other ship does.</p></section>
-<section class="case-section"><h3>Building the encounter</h3><p>I programmed movement and shooting together because steering sets up every attack. Explosive barrels give players a second target. A shot that would miss the opposing ship can still threaten it if there is a barrel nearby. That gives a small arena more possibilities without adding another weapon or input.</p></section>
-<section class="case-section"><h3>What to watch in the clip</h3><p>Watch the space between the ships just before a shot. A player has to bring the ship into position while the other is moving too. That interaction between steering, firing, and the barrels was the core of what I built during the two-week development period.</p></section>
+<article id="detail-dungeon" class="project-detail" hidden>
+<button class="project-back action">&larr; Projects</button>
+<h2 tabindex="-1">Double Dungeon</h2>
+<p>A pixel art dungeon game with combat, items, and magical abilities.</p>
+<p>The Double Dungeon demo is coming soon. In the meantime, you can play my other game here.</p>
+<button class="action" data-taxi>Play Distracted Driver</button>
+<dl class="credits"><dt>My role</dt><dd>2D artist and VFX artist</dd><dt>Engine</dt><dd>Unity</dd></dl>
+<h3>My contributions</h3>
+<p>I drew sprites for the interface, attacks, and items. I also created visual effects and the tiles for the dungeon pits.</p>
+<section class="case-section"><h3>Attack animations</h3>
+<p>I animated Meteor and Lightning Beam for combat.</p>
+<div class="art-grid pixel">
+<figure><img src="Projects/Meteor 2.gif" alt="Meteor attack animation"><figcaption>Meteor</figcaption></figure>
+<figure><img src="Projects/Lightning_Beam_01.gif" alt="Lightning Beam attack animation"><figcaption>Lightning Beam</figcaption></figure>
+</div></section>
+<section class="case-section"><h3>Player interface</h3>
+<p>I designed the player panel for the in-game interface.</p>
+<div class="art-grid pixel panel-art"><figure><img src="Projects/Player Panel Portfolio.png" alt="Double Dungeon player panel"><figcaption>Player Panel</figcaption></figure></div></section>
+<section class="case-section"><h3>Item sprites</h3>
+<div class="art-grid pixel items">
+<figure><span class="item-frame"><img src="Projects/tome.gif" alt="Animated Fire Tome"></span><figcaption>Fire Tome</figcaption></figure>
+<figure><span class="item-frame"><img loading="lazy" src="Projects/Crystalball.png" alt=""></span><figcaption>Crystal ball</figcaption></figure>
+<figure><span class="item-frame"><img loading="lazy" src="Projects/Shield.png" alt=""></span><figcaption>Shield</figcaption></figure>
+<figure><span class="item-frame"><img loading="lazy" src="Projects/OldBoots.png" alt=""></span><figcaption>Old Boots</figcaption></figure>
+<figure><span class="item-frame"><img loading="lazy" src="Projects/StopWatch.png" alt=""></span><figcaption>Stop Watch</figcaption></figure>
+<figure><span class="item-frame"><img loading="lazy" src="Projects/EpicWand.png" alt=""></span><figcaption>Epic Wand</figcaption></figure>
+<figure><span class="item-frame"><img loading="lazy" src="Projects/Stew.gif" alt=""></span><figcaption>Stew</figcaption></figure>
+</div></section>
+<section class="case-section"><h3>Dungeon tiles</h3>
+<p>I drew the pit tiles used to build gaps in the dungeon floor.</p>
+<div class="art-grid pixel"><figure><img src="Projects/pit.png" alt="Pit tile sheet"><figcaption>Pit tile map</figcaption></figure></div></section>
 </article>
-<article id="detail-towers" class="project-detail" hidden><button class="project-back action">&larr; Projects</button><h2 tabindex="-1">A Tale of Two Towers</h2><img class="project-art" src="Projects/towers.webp" alt="A Tale of Two Towers artwork"><p>Scanning pages in a physical booklet reveals different parts of a knight and princess adventure.</p><dl><dt>My role</dt><dd>Game artist and animator</dd><dt>What I did</dt><dd>I designed obstacles, drew backgrounds, and created animations for the scenes players uncover.</dd><dt>Tools and medium</dt><dd>Augmented reality, 2D animation</dd></dl><a href="Projects/A_Tale_of_Two_Towers.gif">View animation</a>
-<section class="case-section"><h3>A booklet controls the sequence</h3><p>The project pairs physical pages with an augmented reality story. Scanning a page reveals one part of the experience: the opening animation, a knight gameplay sequence, a princess gameplay sequence, or the ending. Turning the page gives the reader control over when to move to the next part.</p></section>
-<section class="case-section"><h3>Building the visual layers</h3><p>My work covered the obstacles players encounter, the backgrounds behind them, and custom animation. Those assets have different jobs. A background establishes the setting when the page first comes to life; an obstacle needs to stand out quickly enough for a player to act on it.</p></section>
-<section class="case-section"><h3>From illustration to motion</h3><p>The still above shows just one frame of the art. Open the animation to see it as a sequence. Animation was part of my contribution alongside the environmental art, while the booklet and scans provided the structure those assets fit into.</p></section>
+<article id="detail-ice" class="project-detail" hidden>
+<button class="project-back action">&larr; Projects</button>
+<h2 tabindex="-1">Ice Shanty</h2><p>To be announced.</p>
+</article>
+<article id="detail-towers" class="project-detail" hidden>
+<button class="project-back action">&larr; Projects</button>
+<h2 tabindex="-1">A Tale of Two Towers</h2>
+<p>Scanning a printed booklet reveals a knight and princess adventure in augmented reality.</p>
+<a href="Projects/A_Tale_of_Two_Towers.gif"><img class="project-art" src="Projects/A_Tale_of_Two_Towers.gif" alt="View the full-size animation from A Tale of Two Towers"></a>
+<dl class="credits"><dt>My role</dt><dd>Game artist and animator</dd><dt>Medium</dt><dd>Augmented reality, 2D animation</dd></dl>
+<h3>My contributions</h3><p>I created the background art, obstacles, and animations for the scenes readers uncover as they turn the pages.</p>
+<section class="case-section"><h3>Backgrounds and obstacles</h3><p>I drew the settings behind the action and designed the obstacles players encounter in the knight and princess sequences.</p>
+<img class="project-art" src="Projects/towers.webp" alt="Artwork from A Tale of Two Towers"></section>
+<section class="case-section"><h3>2D animation</h3><p>I animated artwork for the scenes that appear when readers scan the booklet.</p><a href="Projects/A_Tale_of_Two_Towers.gif">View full-size animation</a></section>
 </article>
 <article id="detail-zombies" class="project-detail" hidden><button class="project-back action">&larr; Projects</button><h2 tabindex="-1">COD Zombies Hub</h2><img class="project-art" src="Projects/Mobile_Data_Narrative.png" alt="COD Zombies Hub artwork"><p>An interactive guide to 16 years of Call of Duty Zombies maps, settings, and crews.</p><dl><dt>My role</dt><dd>Web developer</dd><dt>What I did</dt><dd>I gathered and organized the map data, built the responsive site, and turned the data into interactive charts.</dd><dt>Tools and medium</dt><dd>React, D3.js, JavaScript, Bootstrap</dd></dl><a href="Projects/Mobile_Data_Narrative/Hub.html">Explore the site</a>
 <section class="case-section"><h3>Starting with a player’s question</h3><p>I grew up playing Zombies and wanted to trace how the maps and crews changed across releases. I gathered and entered the data by hand. Collecting those details in one place let me build views around questions players might actually ask about the series.</p></section>
@@ -36,6 +89,11 @@
 <section class="window" role="dialog" aria-labelledby="contact-title" tabindex="-1" id="contact" hidden><header class="titlebar"><img src="Icons/Contact.png" alt=""><strong id="contact-title">Contact</strong><button class="close" aria-label="Close Contact">×</button></header><div class="sheet"><h2>Contact me</h2><p>For game development roles or questions about my work, email me.</p><p><a href="mailto:jessejtorres1987@gmail.com">jessejtorres1987@gmail.com</a></p><div class="links"><a href="https://github.com/Itsyourboycloudy">GitHub</a><a href="https://www.linkedin.com/in/jessejamestorres">LinkedIn</a><a href="https://www.youtube.com/channel/UCEJAxiArgGdrmu0fAF8Vytw">YouTube</a></div></div></section>
 <section class="window" role="dialog" aria-labelledby="resume-title" tabindex="-1" id="resume" hidden><header class="titlebar"><img src="Icons/Resume.png" alt=""><strong id="resume-title">Résumé</strong><button class="close" aria-label="Close Résumé">×</button></header><div class="sheet"><h2>Jesse Torres</h2><a class="action" href="Home/Jesse_Torres_Resume.pdf" target="_blank" rel="noopener">Open résumé PDF</a><img class="resume-preview" src="Home/My Resume.jpg" alt="Preview of Jesse’s résumé"></div></section>
 <section class="window" role="dialog" aria-labelledby="portrait-title" tabindex="-1" id="portrait" hidden><header class="titlebar"><img src="Icons/profile.png" alt=""><strong id="portrait-title">Jesse.png</strong><button class="close" aria-label="Close portrait">&times;</button></header><div class="sheet portrait"><img src="Home/Me.JPG" alt="Photo of Jesse Torres"></div></section>
+<button hidden class="shortcut" data-open="art-viewer" aria-controls="art-viewer" aria-expanded="false"><img src="Icons/Projects.png" alt="">Artwork</button>
+<section class="window" id="art-viewer" role="dialog" aria-labelledby="art-title" tabindex="-1" hidden>
+<header class="titlebar"><img src="Icons/Projects.png" alt=""><strong id="art-title">Artwork</strong><button class="close" aria-label="Close artwork">×</button></header>
+<div class="sheet"><img id="art-preview" alt=""></div>
+</section>
 </main>
 <footer><strong>Jesse’s desktop</strong><nav id="tasks" aria-label="Pinned apps"></nav><a href="mailto:jessejtorres1987@gmail.com">Email</a><a href="https://github.com/Itsyourboycloudy">GitHub</a></footer>
 <dialog id="taxi-window" aria-labelledby="taxi-title">
@@ -49,20 +107,21 @@
 <script>
     const taxiWindow = document.querySelector('#taxi-window');
     const screenArea = document.querySelector('#taxi-screen');
-    const playTaxi = document.querySelector('#play-taxi');
+    let demoLauncher;
     const fullscreen = document.querySelector('#taxi-fullscreen');
-    playTaxi.addEventListener('click', () => {
+    document.querySelectorAll('[data-taxi]').forEach(button => button.addEventListener('click', () => {
+        demoLauncher = button;
         if (taxiWindow.open) return;
         const frame = document.createElement('iframe');
         frame.title = 'Distracted Driver game';
         frame.src = 'Projects/DistractedDriver/index.html';
         taxiWindow.showModal();
         screenArea.replaceChildren(frame);
-    });
+    }));
     function closeTaxi() {
         screenArea.replaceChildren();
         taxiWindow.close();
-        playTaxi.focus();
+        demoLauncher?.focus();
     }
     document.querySelector('#taxi-close').addEventListener('click', closeTaxi);
     taxiWindow.addEventListener('cancel', event => {

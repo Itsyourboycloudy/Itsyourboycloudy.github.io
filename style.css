@@ -91,3 +91,34 @@ img[src="Icons/Resume.png"] {transform:scale(0.8852) translate(1.5625%, -0.7812%
 .case-section h3 {font-size:17px;margin:0}
 .case-section p {line-height:1.55;max-width:64ch}
 @media(max-width:600px){#about-portrait {width:min(156px,100%)}}
+
+.project-detail > p {line-height:1.5;max-width:64ch}
+.credits {display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:20px 0}
+.credits dd {margin:0}
+.art-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(136px,100%),1fr));gap:12px;margin:14px 0}
+.art-grid figure {margin:0;text-align:center;font-size:14px}
+.art-grid img {display:block;width:100%;margin-bottom:6px;border:2px inset #ddd;box-sizing:border-box}
+.pixel img {height:140px;padding:12px;object-fit:contain;image-rendering:pixelated;background:#202c44}
+.project-detail a .project-art {width:100%;background:#202c44}
+
+/* Center the painted pixels within the same 58px square, excluding transparent margins. */
+.sprite-icon {display:block;width:58px;height:58px;background-repeat:no-repeat;image-rendering:pixelated}
+.sprite-icon.tuna {background-image:url("Projects/DistractedDriverIcon.png");background-size:61px;background-position:-1.5px 1px}
+.sprite-icon.buddy {background-image:url("Projects/DoubleDungeonIcon.png");background-size:177px;background-position:-41.5px -73px}
+.art-grid.items {grid-template-columns:repeat(3,minmax(0,1fr))}
+.item-frame {display:grid;place-items:center;overflow:hidden;background:#202c44;border:2px inset #ddd;margin-bottom:6px;padding:8px}
+.pixel .item-frame img {width:min(100%,104px);height:auto;padding:0;border:0;margin:0}
+
+@media(max-width:420px){.art-grid.items {grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.open-art {display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in}
+.open-art:is(:hover,:focus-visible) {outline:2px solid #267ac1;outline-offset:2px}
+.pixel .open-art img {height:clamp(145px,24vh,220px)}
+.pixel .item-frame .open-art img {height:auto}
+.panel-art .open-art img {height:auto;max-height:300px}
+#art-viewer {height:min(78dvh,750px)}
+#art-viewer .sheet {display:grid;place-items:center;flex:1;background:#202c44;grid-template:100% / 100%;padding:12px}
+#art-title {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#art-preview {width:100%;height:100%;object-fit:contain;min-height:0}
+#art-preview.pixel-art {image-rendering:pixelated}
+@media(max-width:600px){#art-viewer {height:auto}}

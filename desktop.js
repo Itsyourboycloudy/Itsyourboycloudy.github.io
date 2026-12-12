@@ -29,11 +29,13 @@ for (const shortcut of document.querySelectorAll('.shortcut')) {
     task.setAttribute('aria-pressed', 'false');
     task.append(shortcut.querySelector('img').cloneNode(true));
     tasks.append(task);
+    if (shortcut.hidden) task.hidden = true;
     task.onclick = () => shortcut.click();
     shortcut.onclick = () => {
         if (win.hidden) {
             const offset = tasks.querySelectorAll('[aria-expanded=true]').length * 20;
             win.hidden = false;
+            task.hidden = false;
             fit(win, desktop.clientWidth * .22 + offset, desktop.clientHeight * .06 + offset);
             task.setAttribute('aria-expanded', 'true');
             shortcut.setAttribute('aria-expanded', 'true');
@@ -45,6 +47,7 @@ for (const shortcut of document.querySelectorAll('.shortcut')) {
     win.onfocusin = () => activate(win);
     win.querySelector('.close').onclick = () => {
         win.hidden = true;
+        if (shortcut.hidden) task.hidden = true;
         win.querySelectorAll('video').forEach(video => video.pause());
         task.setAttribute('aria-expanded', 'false');
         task.setAttribute('aria-pressed', 'false');
@@ -88,4 +91,40 @@ projectFolder.addEventListener('click', event => {
 
 document.querySelector('#about-portrait').addEventListener('click', () => {
     document.querySelector('.shortcut[data-open="portrait"]').click();
+});
+
+
+const artViewer = document.querySelector('#art-viewer');
+const preview = document.querySelector('#art-preview');
+const artLauncher = document.querySelector('[data-open="art-viewer"]');
+let lastArtwork;
+for (const img of projectFolder.querySelectorAll('.project-detail img')) {
+    const title = img.closest('figure')?.querySelector('figcaption')?.textContent || img.alt;
+    const link = img.closest('a');
+    const control = link || document.createElement('button');
+    if (!link) {
+        img.before(control);
+        control.append(img);
+    }
+    control.classList.add('open-art');
+    control.setAttribute('aria-label', 'Enlarge ' + title);
+    control.setAttribute('aria-haspopup', 'dialog');
+    control.addEventListener('click', event => {
+        if (link && (event.ctrlKey || event.metaKey || event.shiftKey)) return;
+        event.preventDefault();
+        lastArtwork = control;
+        document.querySelector('#art-title').textContent = title;
+        preview.alt = img.alt || title;
+        preview.classList.toggle('pixel-art', !!img.closest('.pixel'));
+        preview.src = img.src;
+        artLauncher.click();
+    });
+}
+const closeArt = artViewer.querySelector('.close');
+closeArt.addEventListener('click', () => {
+    preview.removeAttribute('src');
+    if (lastArtwork?.getClientRects().length) lastArtwork.focus({preventScroll:true});
+});
+artViewer.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeArt.click();
 });
