@@ -6,12 +6,6 @@
     <title>Unity Web Player | Distracted Driver</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
-  <style>
-      .embedded, .embedded body { margin: 0; height: 100%; overflow: hidden; background: #141414; }
-      .embedded #unity-container { position: relative; inset: auto; transform: none; width: 100%; height: 100%; }
-      .embedded #unity-canvas { display: block; width: 100% !important; height: 100% !important; }
-      .embedded #unity-footer { display: none; }
-    </style>
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
@@ -30,7 +24,6 @@
       </div>
     </div>
     <script>
-      if (window.parent !== window) document.documentElement.classList.add('embedded');
       var canvas = document.querySelector("#unity-canvas");
 
       // Shows a temporary message banner/ribbon for a few seconds, or
@@ -58,14 +51,13 @@
         updateBannerVisibility();
       }
 
-      canvas.addEventListener('pointerdown', () => canvas.focus());
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/Distracted Driver Builds.loader.js";
+      var loaderUrl = buildUrl + "/WEBDistractedDriver.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/Distracted Driver Builds.data",
-        frameworkUrl: buildUrl + "/Distracted Driver Builds.framework.js",
-        codeUrl: buildUrl + "/Distracted Driver Builds.wasm",
+        dataUrl: buildUrl + "/WEBDistractedDriver.data.br",
+        frameworkUrl: buildUrl + "/WEBDistractedDriver.framework.js.br",
+        codeUrl: buildUrl + "/WEBDistractedDriver.wasm.br",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "FireTheCompany",
         productName: "Distracted Driver",
@@ -134,12 +126,7 @@
               });
             };
 
-      if (location.protocol === "file:") {
-        document.querySelector("#unity-loading-bar").style.display = "none";
-        unityShowBanner("For local play, open Preview Portfolio.cmd in the portfolio folder, then choose Projects and Play in browser.", "error");
-      } else {
-        document.body.appendChild(script);
-      }
+      document.body.appendChild(script);
 
     </script>
   </body>
