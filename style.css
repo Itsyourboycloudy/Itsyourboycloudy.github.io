@@ -9,12 +9,11 @@ button,.action {font:inherit;color:inherit;cursor:pointer}
 .shortcuts::-webkit-scrollbar {display:none}
 .shortcut {flex:none;display:grid;justify-items:center;background:none;border:1px solid transparent;color:white;padding:4px;font-weight:600}
 .shortcut img {width:clamp(64px,12vh,96px);height:auto;image-rendering:pixelated}
-.shortcut span,.welcome h1,.welcome p {background:#142744d9;color:white;padding:1px 7px}
+.shortcut span,.identity h1,.identity p {background:#142744d9;color:white;padding:1px 7px}
 .shortcut:hover,.shortcut[aria-expanded=true]:focus,.shortcut:focus-visible {background:#2058a9a8;border:1px dotted white}
-.welcome {position:absolute;inset:0 8px 0 125px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
-.welcome img {width:min(42vmin,380px);image-rendering:pixelated}
-.welcome h1 {font-size:clamp(22px,3vw,36px);margin:0}
-.welcome p {margin:4px 0;font-size:clamp(12px,2vw,16px)}
+.identity {position:absolute;inset:0 8px 0 125px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.identity h1 {font-size:clamp(22px,3vw,36px);margin:0}
+.identity p {margin:4px 0;font-size:clamp(12px,2vw,16px)}
 .window {position:absolute;top:6%;left:clamp(8px,21vw,260px);width:min(620px,76vw);max-height:92%;display:flex;flex-direction:column;padding:3px;background:var(--silver);border:3px outset #ddd;box-shadow:4px 5px 0 #14203e55}
 .titlebar,.taxi-bar {display:flex;align-items:center;gap:7px;min-height:32px;padding:3px 5px;background:linear-gradient(90deg,#475d7a,#73869a);color:white}
 .window.active .titlebar,.taxi-bar {background:linear-gradient(90deg,#073b88,#267ac1)}
@@ -42,7 +41,7 @@ footer {height:var(--bar);display:flex;align-items:center;gap:12px;padding:4px 1
 @media(max-width:480px){footer>strong {display:none}}
 #tasks button[aria-pressed=true] {border-style:inset;background:#e0e3e6}
 :focus-visible {outline:2px dashed #003e91;outline-offset:1px}
-@media(max-width:600px){.window {inset:5px!important;width:auto;max-height:none}.titlebar {cursor:default;touch-action:auto}.shortcuts {width:88px;left:4px}.welcome {left:94px}.sheet {padding:14px}footer {gap:6px;font-size:12px}#tasks button span {display:none}.bio {display:block}.bio img {float:left;margin:0 12px 5px 0}}
+@media(max-width:600px){.window {inset:5px!important;width:auto;max-height:none}.titlebar {cursor:default;touch-action:auto}.shortcuts {width:88px;left:4px}.identity {left:94px}.sheet {padding:14px}footer {gap:6px;font-size:12px}#tasks button span {display:none}.bio {display:block}.bio img {float:left;margin:0 12px 5px 0}}
 #taxi-window {
     box-sizing: border-box;
     width: min(976px, calc(100vw - 16px), calc(160dvh - 96px));
@@ -122,3 +121,11 @@ img[src="Icons/Resume.png"] {transform:scale(0.8852) translate(1.5625%, -0.7812%
 #art-preview {width:100%;height:100%;object-fit:contain;min-height:0}
 #art-preview.pixel-art {image-rendering:pixelated}
 @media(max-width:600px){#art-viewer {height:auto}}
+
+.comic-controls {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.comic-controls select {font:inherit;padding:4px}
+.comic-controls button {padding:4px 9px}
+.comic-controls button:disabled {opacity:.55;cursor:default}
+#comic-page {display:block;width:100%;height:clamp(200px,45dvh,420px);object-fit:contain;background:white}
+@media(max-width:520px){.comic-controls label {width:100%;text-align:center}}
+#detail-comic video {width:100%;max-height:52dvh;margin:12px 0;background:#111}

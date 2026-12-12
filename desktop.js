@@ -82,7 +82,7 @@ projectFolder.addEventListener('click', event => {
     }
     if (event.target.closest('.project-back')) {
         const detail = event.target.closest('.project-detail');
-        detail.querySelector('video')?.pause();
+        detail.querySelectorAll('video').forEach(video => video.pause());
         detail.hidden = true;
         projectGrid.hidden = false;
         projectGrid.querySelector('[data-detail="' + detail.id + '"]').focus();
@@ -113,7 +113,7 @@ for (const img of projectFolder.querySelectorAll('.project-detail img')) {
         if (link && (event.ctrlKey || event.metaKey || event.shiftKey)) return;
         event.preventDefault();
         lastArtwork = control;
-        document.querySelector('#art-title').textContent = title;
+        document.querySelector('#art-title').textContent = img.id === 'comic-page' ? img.alt : title;
         preview.alt = img.alt || title;
         preview.classList.toggle('pixel-art', !!img.closest('.pixel'));
         preview.src = img.src;
@@ -128,3 +128,35 @@ closeArt.addEventListener('click', () => {
 artViewer.addEventListener('keydown', event => {
     if (event.key === 'Escape') closeArt.click();
 });
+
+const comicPage = document.querySelector('#comic-page');
+const storySelect = document.querySelector('#comic-story');
+const comicControls = document.querySelector('.comic-controls');
+const stories = {
+    wizard: Array.from({length:10}, (_,i) => i+1),
+    thief: ['1-1','1-2','1-3', ...Array.from({length:12}, (_,i) => i+2)]
+};
+let currentPanel = 0;
+function showPanel(index) {
+    const story = storySelect.value;
+    const panels = stories[story];
+    currentPanel = Math.max(0, Math.min(index, panels.length-1));
+    comicPage.src = 'Projects/Superposition/' + story + '-' + panels[currentPanel] + '.jpg';
+    comicPage.alt = storySelect.selectedOptions[0].text + ', panel ' + (currentPanel+1);
+    comicPage.parentElement.setAttribute('aria-label','Enlarge ' + comicPage.alt);
+    document.querySelector('#comic-count').textContent = (currentPanel+1) + ' / ' + panels.length;
+    comicControls.querySelector('[data-page="-1"]').disabled = currentPanel === 0;
+    comicControls.querySelector('[data-page="1"]').disabled = currentPanel === panels.length-1;
+}
+storySelect.addEventListener('change', () => showPanel(0));
+for (const button of comicControls.querySelectorAll('[data-page]')) {
+    button.addEventListener('click', () => showPanel(currentPanel + Number(button.dataset.page)));
+}
+showPanel(0);
+
+const comicVideos = document.querySelectorAll('#detail-comic video');
+for (const video of comicVideos) {
+    video.addEventListener('play', () => {
+        for (const other of comicVideos) if (other !== video) other.pause();
+    });
+}
